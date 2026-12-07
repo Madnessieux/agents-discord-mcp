@@ -1,0 +1,20 @@
+{
+  "name": "agents-discord-mcp",
+  "main": "src/index.ts",
+  "workers_dev": true,
+  "preview_urls": false,
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "kv_namespaces": [
+    // Remplacer par l'id donné par : npx wrangler kv namespace create OAUTH_KV
+    { "binding": "OAUTH_KV", "id": "ID_DU_NAMESPACE_KV" }
+  ],
+  "vars": {
+    // Discord, mode développeur : clic droit > Copier l'identifiant
+    "ALLOWED_GUILD_ID": "ID_DU_SERVEUR_DISCORD",
+    "OWNER_USER_ID": "TON_ID_DISCORD",
+    // Laisser vide pour tout le serveur, ou lister des salons séparés par des virgules
+    "ALLOWED_CHANNEL_IDS": ""
+  }
+  // Secrets (jamais ici) : npx wrangler secret put DISCORD_BOT_TOKEN, puis LOGIN_PASSWORD
+}
